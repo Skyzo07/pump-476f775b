@@ -23,7 +23,7 @@
 import { runBot, type OrderInput } from './vendor/makefun-bot.ts';
 
 const LAMPORTS = 1_000_000_000;
-const CREATE_PRICE = 30 / 1_073_000_000_000_000;
+const CREATE_PRICE = 30_000_000_000 / 1_073_000_000_000_000; // lamports per token, like price below
 
 // alpha sleeve
 const WINDOW = 105; // slots of flow history for the burst test
