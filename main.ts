@@ -35,7 +35,8 @@ const BUYS_WIN_MIN = 25;
 const UNIQ_WIN_MIN = 20;
 const BUYVOL_WIN_MIN = 35; // SOL of buys inside WINDOW
 const SELL_SHARE_MAX = 0.6;
-const DIP_MAX = 0.9; // price vs its own peak
+const DIP_MIN = 0; // price vs its own peak
+const DIP_MAX = 0.9;
 const MULT_MIN = 1.2; // price vs create price
 const MULT_MAX = 9;
 const AGE_MAX = 2500; // slots since create
@@ -270,7 +271,7 @@ await runBot({
       if (m.winBuyers.size < UNIQ_WIN_MIN || m.buyVol < BUYVOL_WIN_MIN) continue;
       if (sellShare > SELL_SHARE_MAX) continue;
       const dip = m.peakPrice > 0 ? 1 - price / m.peakPrice : 0;
-      if (dip > DIP_MAX) continue;
+      if (dip < DIP_MIN || dip > DIP_MAX) continue;
       const mult = price / CREATE_PRICE;
       if (mult < MULT_MIN || mult > MULT_MAX) continue;
       const spend = Math.min(Number(state.maxBuyLamports(mint)) / LAMPORTS, MINT_CAP);
